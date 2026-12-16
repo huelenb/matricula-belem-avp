@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário de Matrícula · Belém-PA</title>
+  
+  <!-- Google Fonts: Bricolage Grotesque & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            rio: '#0e3b32',
+            folha: '#1f6f57',
+            manga: '#f4a53a',
+            'manga-d': '#e08a1e',
+            creme: '#faf5e9',
+            tinta: '#14231e',
+            cinza: '#5c6b64',
+            card: '#ffffff',
+            linha: '#e8e0cf',
+            'm-ead': '#2d7dff',
+            'm-flex': '#8a5cf6',
+            'm-semi': '#f4a53a',
+            'm-pres': '#e5484d',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --rio: #0e3b32;
+      --folha: #1f6f57;
+      --manga: #f4a53a;
+      --manga-d: #e08a1e;
+      --creme: #faf5e9;
+      --tinta: #14231e;
+      --cinza: #5c6b64;
+      --card: #fff;
+      --linha: #e8e0cf;
+      --m-ead: #2d7dff;
+      --m-flex: #8a5cf6;
+      --m-semi: #f4a53a;
+      --m-pres: #e5484d;
+    }
+
+    body {
+      background-color: var(--creme);
+      color: var(--tinta);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-bricolage {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    /* Custom Scrollbar for Course List */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f3ede0;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbbba0;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--folha);
+    }
+
+    /* Step Transition Animation */
+    .step-enter {
+      animation: stepFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes stepFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Input Focus Ring */
+    .wizard-input:focus {
+      outline: none;
+      border-color: var(--folha);
+      box-shadow: 0 0 0 4px rgba(31, 111, 87, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-manga selection:text-rio">
+
+  <!-- TOP HERO & PROMO HEADER -->
+  <header class="bg-rio text-white relative overflow-hidden border-b-4 border-manga shadow-md">
+    <!-- Decorative subtle organic circles -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-folha/30 blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-manga/15 blur-2xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 pt-5 pb-6 relative z-10">
+      <!-- Top Brand Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-manga text-rio flex items-center justify-center font-bricolage font-extrabold text-xl shadow-sm">
+            <i class="ph-bold ph-graduation-cap"></i>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-manga font-semibold block">Central de Matrículas 2027.1</span>
+            <h1 class="text-lg sm:text-xl font-bold leading-tight text-white">Formulário de Matrícula · Belém-PA</h1>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-1.5 bg-folha/60 border border-white/15 px-3 py-1.5 rounded-full text-xs font-medium text-creme">
+          <span class="w-2 h-2 rounded-full bg-manga animate-pulse"></span>
+          Vagas com Bolsa 2027.1
+        </div>
+      </div>
+
+      <!-- Main Gift Highlight Banner -->
+      <div class="bg-gradient-to-r from-folha/90 to-rio border border-manga/50 rounded-2xl p-4 sm:p-5 shadow-lg">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-manga text-rio flex-shrink-0 flex items-center justify-center text-2xl shadow">
+            🎁
+          </div>
+          <div>
+            <p class="font-bricolage font-bold text-base sm:text-lg text-white leading-snug">
+              Realizando o preenchimento do formulário aqui você ganha uma <span class="text-manga underline decoration-manga/60 underline-offset-4">PÓS-GRADUAÇÃO TOTALMENTE GRATUITA!</span>
+            </p>
+            <p class="text-[11px] sm:text-xs text-creme/80 mt-1 leading-relaxed">
+              *As regras e condições para obtenção da pós-graduação gratuita devem ser consultadas diretamente com a instituição.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Trigger Badges Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-2">
+          <span>✅</span>
+          <span>Isento de Vestibular (ingresso direto pelo formulário)</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-2">
+          <span>📅</span>
+          <span>Início das aulas: <strong>02 de Fevereiro de 2027</strong></span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-2">
+          <span>🔒</span>
+          <span>Mensalidade <strong>FIXA</strong> durante o curso</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2 text-xs font-medium flex items-center gap-2">
+          <span>💳</span>
+          <span>1ª mensalidade só em <strong>10/02/2027</strong></span>
+        </div>
+      </div>
+
+      <!-- PIX Instruction Notice -->
+      <div class="mt-3 bg-manga/15 border border-manga/40 rounded-xl px-3.5 py-2.5 text-xs text-creme flex items-start sm:items-center gap-2.5">
+        <span class="text-base leading-none mt-0.5 sm:mt-0">📲</span>
+        <p class="leading-snug">
+          Por gentileza, preencha este formulário: as taxas de <strong>adesão de bolsa</strong> e <strong>taxa de matrícula</strong> serão enviadas na conversa do WhatsApp como <strong>PIX COPIA E COLA</strong>.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE WIZARD CONTAINER -->
+  <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 sm:py-8">
+    
+    <!-- Progress Bar Header -->
+    <div class="mb-5">
+      <div class="flex items-center justify-between text-xs font-semibold text-cinza mb-2">
+        <span id="step-indicator" class="uppercase tracking-wider text-folha">Etapa 1 de 12</span>
+        <span id="step-percent">8% concluído</span>
+      </div>
+      <div class="w-full h-2.5 bg-linha rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-folha to-manga rounded-full transition-all duration-300" style="width: 8.33%;"></div>
+      </div>
+    </div>
+
+    <!-- Wizard Card -->
+    <div class="bg-card border border-linha rounded-3xl shadow-sm p-5 sm:p-8 relative">
+      
+      <!-- Dynamic Step Content Area -->
+      <div id="wizard-content" class="step-enter">
+        <!-- Injected dynamically via JS -->
+      </div>
+
+      <!-- Inline Validation Error Toast -->
+      <div id="error-box" class="hidden mt-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2.5">
+        <i class="ph-bold ph-warning-circle text-lg flex-shrink-0"></i>
+        <span id="error-text">Por favor, preencha este campo para continuar.</span>
+      </div>
+
+      <!-- Navigation Footer (Hidden on Step 12 final summary or adapted) -->
+      <div id="wizard-nav" class="mt-7 pt-5 border-t border-linha flex items-center justify-between gap-3">
+        <button type="button" id="btn-prev" onclick="prevStep()" class="px-4 py-3 rounded-xl border border-linha text-cinza hover:text-tinta hover:bg-creme font-semibold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none">
+          <i class="ph-bold ph-arrow-left"></i>
+          Voltar
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline text-xs text-cinza">Pressione <kbd class="px-1.5 py-0.5 bg-creme border border-linha rounded text-[11px] font-mono">Enter ↵</kbd></span>
+          <button type="button" id="btn-next" onclick="nextStep()" class="px-6 py-3 rounded-xl bg-rio hover:bg-folha text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+            <span id="btn-next-label">Continuar</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust / Quick Summary Pill Below Card -->
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-cinza text-center">
+      <span class="flex items-center gap-1.5"><i class="ph-fill ph-shield-check text-folha text-base"></i> Dados protegidos (LGPD)</span>
+      <span class="flex items-center gap-1.5"><i class="ph-fill ph-calendar-check text-folha text-base"></i> Início: 02/02/2027</span>
+      <span class="flex items-center gap-1.5"><i class="ph-fill ph-lock-key text-folha text-base"></i> Mensalidade fixa até o fim</span>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-rio/5 border-t border-linha py-6 px-4 text-center text-cinza">
+    <div class="max-w-3xl mx-auto space-y-2">
+      <p class="text-[11px] leading-relaxed text-cinza/90">
+        *Valores promocionais válidos para ingressantes 2027.1 em Belém-PA com mensalidade fixa durante todo o curso e primeira mensalidade com vencimento em 10/02/2027. Isenção de vestibular mediante preenchimento deste formulário de matrícula. As regras e condições para obtenção da pós-graduação gratuita devem ser consultadas diretamente com a instituição. As taxas de adesão de bolsa e matrícula serão enviadas exclusivamente via WhatsApp oficial em formato PIX Copia e Cola.
+      </p>
+      <p class="text-xs font-medium text-tinta/80 pt-1">
+        Site desenvolvido por <strong class="text-rio">Huerlen</strong>
+      </p>
+    </div>
+  </footer>
+
+  <!-- APPLICATION DATA & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE COURSE CATALOG DATA (centralzinha_backup_16-12-2026)
+    // =========================================================================
+    const COURSES = [
+      // --- UNIGRANDE (EAD — bolsa opcional) ---
+      {
+        id: 'ug-ead-design-grafico',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Design Gráfico',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Capacita profissionais para criar projetos visuais, identidades de marca, peças digitais, embalagens e interfaces utilizando ferramentas modernas de criação e comunicação visual.',
+        profissao: 'Atua em agências de publicidade, estúdios de design, departamentos de marketing, editoras ou como freelancer criando marcas, layouts web e materiais gráficos.',
+        salario: 'Piso / Média salarial: R$ 2.400,00 a R$ 4.800,00/mês'
+      },
+      {
+        id: 'ug-ead-administracao',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Administração',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 189,00',
+        por: 'R$ 122,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Forma gestores completos com visão estratégica em finanças, pessoas, operações, marketing e empreendedorismo para liderar organizações públicas e privadas.',
+        profissao: 'Gerencia equipes, planeja orçamentos, otimiza processos empresariais e toma decisões estratégicas em empresas de qualquer porte ou no próprio negócio.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 7.500,00/mês'
+      },
+      {
+        id: 'ug-ead-adm-publica',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Administração Pública',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Prepara profissionais para gerir políticas públicas, recursos governamentais, licitações e projetos sociais com foco em eficiência e transparência.',
+        profissao: 'Atua em órgãos municipais, estaduais e federais, autarquias, ONGs e consultorias voltadas ao setor público e terceiro setor.',
+        salario: 'Piso / Média salarial: R$ 3.500,00 a R$ 8.200,00/mês'
+      },
+      {
+        id: 'ug-ead-analise-sistemas',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Análise de Sistemas',
+        grau: 'Tecnólogo',
+        duracao: '5 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Foca no desenvolvimento, testes, manutenção e arquitetura de softwares, aplicativos e bancos de dados alinhados às demandas do mercado digital.',
+        profissao: 'Trabalha como desenvolvedor(a) de sistemas, analista de requisitos, arquiteto de software ou especialista em bancos de dados em empresas de TI e startups.',
+        salario: 'Piso / Média salarial: R$ 3.800,00 a R$ 8.500,00/mês'
+      },
+      {
+        id: 'ug-ead-ciencias-contabeis',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Ciências Contábeis',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 189,00',
+        por: 'R$ 122,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Ensina contabilidade empresarial, auditoria, perícia contábil, planejamento tributário e controle patrimonial para garantir a saúde financeira das organizações.',
+        profissao: 'Atua como contador(a), auditor(a), controller, consultor tributário ou perito contábil em escritórios, indústrias, comércios e órgãos públicos.',
+        salario: 'Piso / Média salarial: R$ 3.400,00 a R$ 7.800,00/mês'
+      },
+      {
+        id: 'ug-ead-ciencia-computacao',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Ciência da Computação',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 189,00',
+        por: 'R$ 122,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Aprofunda fundamentos de algoritmos, estruturas de dados, inteligência artificial, computação em nuvem e engenharia de sistemas complexos.',
+        profissao: 'Desenvolve tecnologias de ponta, lidera squads de engenharia de software, atua com ciência de dados, cibersegurança e pesquisa aplicada.',
+        salario: 'Piso / Média salarial: R$ 4.200,00 a R$ 10.500,00/mês'
+      },
+      {
+        id: 'ug-ead-jornalismo',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Jornalismo',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 189,00',
+        por: 'R$ 122,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Forma comunicadores preparados para apuração, redação, reportagem multiplataforma, podcast, telejornalismo e assessoria de imprensa.',
+        profissao: 'Trabalha em portais de notícias, emissoras de TV e rádio, jornais, assessorias de comunicação corporativa e produção de conteúdo digital.',
+        salario: 'Piso / Média salarial: R$ 2.800,00 a R$ 5.600,00/mês'
+      },
+      {
+        id: 'ug-ead-midias-sociais',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Mídias Sociais Digitais',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Capacita para planejamento estratégico de conteúdo, gestão de comunidades, métricas digitais, tráfego pago e posicionamento de marcas nas redes.',
+        profissao: 'Atua como Social Media Strategist, gestor(a) de comunidades, analista de marketing digital e criador(a) de conteúdo para empresas e influenciadores.',
+        salario: 'Piso / Média salarial: R$ 2.500,00 a R$ 5.200,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-publica',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão Pública',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Formação rápida e prática voltada à modernização do serviço público, orçamento governamental, compras públicas e gestão de pessoas no Estado.',
+        profissao: 'Atua em prefeituras, secretarias, câmaras municipais, empresas estatais e organizações sociais, além de preparar para concursos públicos.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 6.800,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-comercial',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão Comercial',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Desenvolve competências em técnicas de negociação, inteligência de vendas, CRM, precificação e liderança de equipes comerciais de alta performance.',
+        profissao: 'Trabalha como gerente comercial, supervisor(a) de vendas, executivo(a) de contas B2B/B2C e consultor(a) de expansão de negócios.',
+        salario: 'Piso / Média salarial: R$ 3.000,00 a R$ 6.900,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-financeira',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão Financeira',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Prepara profissionais para análise de investimentos, fluxo de caixa, captação de recursos, análise de crédito e controle financeiro empresarial.',
+        profissao: 'Atua em departamentos financeiros, bancos, corretoras, cooperativas de crédito e consultorias financeiras.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 6.800,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-logistica',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão de Logística',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Estuda cadeia de suprimentos (Supply Chain), armazenagem, transporte, distribuição, controle de estoques e logística portuária e urbana.',
+        profissao: 'Gerencia centros de distribuição, transportadoras, operações portuárias (forte demanda no Pará), e-commerces e indústrias.',
+        salario: 'Piso / Média salarial: R$ 2.900,00 a R$ 6.200,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-marketing',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão de Marketing',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Aborda comportamento do consumidor, branding, marketing digital, pesquisa de mercado e estratégias para impulsionar marcas e vendas.',
+        profissao: 'Atua como coordenador(a) de marketing, analista de branding, gestor(a) de campanhas e consultor(a) de posicionamento.',
+        salario: 'Piso / Média salarial: R$ 2.800,00 a R$ 5.900,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-rh',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão de Recursos Humanos',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Foca em recrutamento e seleção, departamento pessoal, cargos e salários, treinamento, cultura organizacional e clima interno.',
+        profissao: 'Trabalha como analista ou gestor(a) de RH, Business Partner, especialista em seleção e consultor(a) de desenvolvimento humano.',
+        salario: 'Piso / Média salarial: R$ 2.700,00 a R$ 5.800,00/mês'
+      },
+      {
+        id: 'ug-ead-seguranca-privada',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Segurança Privada',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Capacita para planejamento de segurança patrimonial, análise de riscos corporativos, segurança eletrônica e gestão de equipes de vigilância.',
+        profissao: 'Atua como gestor(a) de segurança empresarial, coordenador(a) operacional em empresas de vigilância, shoppings, condomínios e indústrias.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 6.400,00/mês'
+      },
+      {
+        id: 'ug-ead-processos-gerenciais',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Processos Gerenciais',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Formação ágil em gestão empresarial focada em pequenas e médias empresas, melhoria contínua de processos, finanças e liderança.',
+        profissao: 'Atua como gerente administrativo, supervisor(a) de operações, analista de processos ou empreendedor(a) à frente do próprio negócio.',
+        salario: 'Piso / Média salarial: R$ 2.900,00 a R$ 6.100,00/mês'
+      },
+      {
+        id: 'ug-ead-gestao-qualidade',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão da Qualidade',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Ensina normas ISO, auditoria interna, controle estatístico de processos, Lean Six Sigma e padronização para excelência operacional.',
+        profissao: 'Trabalha em indústrias, hospitais, empresas de serviços e logística garantindo padrões de qualidade e certificações.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 6.300,00/mês'
+      },
+      {
+        id: 'ug-ead-engenharia-software',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Engenharia de Software',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 189,00',
+        por: 'R$ 122,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Prepara engenheiros para projetar, escalar, testar e gerenciar sistemas de software robustos usando metodologias ágeis e DevOps.',
+        profissao: 'Atua como Engenheiro(a) de Software, Tech Lead, Arquiteto(a) de Soluções e Especialista DevOps em empresas nacionais e internacionais.',
+        salario: 'Piso / Média salarial: R$ 4.500,00 a R$ 11.000,00/mês'
+      },
+      {
+        id: 'ug-ead-tecnologia-informacao',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Tecnologia da Informação',
+        grau: 'Tecnólogo',
+        duracao: '5 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Integra infraestrutura de redes, computação em nuvem, segurança da informação, suporte corporativo e governança de TI.',
+        profissao: 'Trabalha como analista de infraestrutura, administrador(a) de redes/cloud, coordenador(a) de TI e especialista em suporte.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 7.000,00/mês'
+      },
+      {
+        id: 'ug-ead-agronegocio',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Agronegócio',
+        grau: 'Tecnólogo',
+        duracao: '6 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Foca na gestão econômica, produtiva e sustentável de cadeias agropecuárias, comercialização agrícola e tecnologias no campo.',
+        profissao: 'Atua na gestão de fazendas, cooperativas, agroindústrias, empresas de insumos e exportação — setor estratégico no Pará.',
+        salario: 'Piso / Média salarial: R$ 3.500,00 a R$ 7.800,00/mês'
+      },
+      {
+        id: 'ug-ead-inteligencia-artificial',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Inteligência Artificial',
+        grau: 'Tecnólogo',
+        duracao: '5 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Forma especialistas em Machine Learning, IA generativa, ciência de dados, automação inteligente e processamento de linguagem natural.',
+        profissao: 'Desenvolve modelos preditivos, agentes inteligentes e soluções de automação para empresas de tecnologia, bancos e indústrias.',
+        salario: 'Piso / Média salarial: R$ 4.800,00 a R$ 11.500,00/mês'
+      },
+      {
+        id: 'ug-ead-negocios-imobiliarios',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Negócios Imobiliários',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Capacita para avaliação de imóveis, incorporação, gestão condominial, legislação imobiliária e comercialização de empreendimentos.',
+        profissao: 'Atua em imobiliárias, construtoras, incorporadoras, bancos (financiamento habitacional) e como perito avaliador.',
+        salario: 'Piso / Média salarial: R$ 3.000,00 a R$ 7.500,00/mês (comissões)'
+      },
+      {
+        id: 'ug-ead-seguranca-trabalho',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Segurança no Trabalho',
+        grau: 'Tecnólogo',
+        duracao: '6 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Estuda prevenção de acidentes, normas regulamentadoras (NRs), higiene ocupacional, ergonomia e gestão de riscos ambientais.',
+        profissao: 'Atua em indústrias, construtoras, mineradoras, hospitais e empresas de consultoria garantindo ambientes de trabalho seguros.',
+        salario: 'Piso / Média salarial: R$ 3.300,00 a R$ 6.800,00/mês'
+      },
+      {
+        id: 'ug-ead-teologia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Teologia',
+        grau: 'Bacharelado',
+        duracao: '6 semestres',
+        de: 'R$ 189,00',
+        por: 'R$ 122,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Promove estudo aprofundado das tradições religiosas, textos sagrados, filosofia, ética, história e liderança comunitária.',
+        profissao: 'Atua em instituições religiosas, projetos sociais, capelania hospitalar/escolar, docência e produção editorial.',
+        salario: 'Piso / Média salarial: R$ 2.500,00 a R$ 5.000,00/mês'
+      },
+      {
+        id: 'ug-ead-turismo',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'EAD',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Turismo',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 169,00',
+        por: 'R$ 109,85',
+        turnos: ['Online / Horário Livre (EAD)'],
+        sobre: 'Capacita para planejamento de roteiros, hotelaria, organização de eventos, ecoturismo e promoção de destinos culturais e amazônicos.',
+        profissao: 'Trabalha em agências de viagens, hotéis, resorts, operadoras de ecoturismo, eventos e secretarias de turismo.',
+        salario: 'Piso / Média salarial: R$ 2.400,00 a R$ 5.100,00/mês'
+      },
+
+      // --- UNIGRANDE (Flex — bolsa opcional) ---
+      {
+        id: 'ug-flex-biomedicina',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Biomedicina',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Combina teoria digital com práticas laboratoriais para análises clínicas, diagnóstico por imagem, biologia molecular e biomedicina estética.',
+        profissao: 'Atua em laboratórios de análises clínicas, hospitais, bancos de sangue, institutos de pesquisa e clínicas de estética avançada.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 6.800,00/mês'
+      },
+      {
+        id: 'ug-flex-engenharia-producao',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Engenharia de Produção',
+        grau: 'Bacharelado',
+        duracao: '10 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Integra engenharia, gestão e tecnologia para otimizar sistemas produtivos, reduzir custos, elevar a qualidade e gerenciar projetos industriais.',
+        profissao: 'Trabalha em indústrias, mineradoras, empresas de logística, bancos e consultorias de processos e produtividade.',
+        salario: 'Piso / Média salarial: R$ 5.800,00 a R$ 10.500,00/mês'
+      },
+      {
+        id: 'ug-flex-estetica-cosmetica',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Estética e Cosmética',
+        grau: 'Tecnólogo',
+        duracao: '5 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Capacita para procedimentos estéticos faciais, corporais, capilares, terapias integrativas e cosmetologia aplicada ao bem-estar.',
+        profissao: 'Atua em clínicas de estética, spas, salões, indústrias de cosméticos ou em consultório próprio de atendimento.',
+        salario: 'Piso / Média salarial: R$ 2.600,00 a R$ 6.000,00/mês'
+      },
+      {
+        id: 'ug-flex-farmacia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Farmácia',
+        grau: 'Bacharelado',
+        duracao: '10 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Prepara farmacêuticos para atuação clínica, manipulação de medicamentos, análises toxicológicas, farmácia hospitalar e indústria farmacêutica.',
+        profissao: 'Trabalha em drogarias, farmácias de manipulação, hospitais, laboratórios de análises e vigilância sanitária.',
+        salario: 'Piso / Média salarial: R$ 3.800,00 a R$ 7.200,00/mês'
+      },
+      {
+        id: 'ug-flex-fisioterapia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Fisioterapia',
+        grau: 'Bacharelado',
+        duracao: '10 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Estuda prevenção e reabilitação de distúrbios cinético-funcionais nas áreas ortopédica, neurológica, respiratória, esportiva e dermatofuncional.',
+        profissao: 'Atua em hospitais, UTIs, clínicas de reabilitação, clubes esportivos, atendimento domiciliar (home care) e consultório próprio.',
+        salario: 'Piso / Média salarial: R$ 3.300,00 a R$ 6.900,00/mês'
+      },
+      {
+        id: 'ug-flex-nutricao',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Nutrição',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Forma nutricionistas para prescrição dietética, nutrição clínica, esportiva, materno-infantil e gestão de unidades de alimentação.',
+        profissao: 'Trabalha em consultórios, hospitais, academias, escolas, restaurantes industriais e clínicas multidisciplinares.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 6.400,00/mês'
+      },
+      {
+        id: 'ug-flex-gestao-hospitalar',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão Hospitalar',
+        grau: 'Tecnólogo',
+        duracao: '6 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Capacita para administrar hospitais, clínicas, operadoras de planos de saúde, faturamento hospitalar e logística de insumos médicos.',
+        profissao: 'Atua na coordenação administrativa de hospitais públicos e privados, policlínicas, laboratórios e secretarias de saúde.',
+        salario: 'Piso / Média salarial: R$ 3.400,00 a R$ 7.200,00/mês'
+      },
+      {
+        id: 'ug-flex-terapia-ocupacional',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Terapia Ocupacional',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Prepara profissionais para promover autonomia, inclusão e reabilitação cognitiva, motora e social de crianças, adultos e idosos.',
+        profissao: 'Alta demanda em clínicas de neurodesenvolvimento (TEA), hospitais, centros de reabilitação, escolas e CAPS.',
+        salario: 'Piso / Média salarial: R$ 3.500,00 a R$ 7.000,00/mês'
+      },
+      {
+        id: 'ug-flex-servico-social',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Serviço Social',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Forma assistentes sociais para atuar na garantia de direitos, políticas públicas de assistência, saúde, previdência e inclusão social.',
+        profissao: 'Trabalha em CRAS, CREAS, hospitais, tribunais, empresas privadas (responsabilidade social) e organizações não governamentais.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 6.200,00/mês'
+      },
+      {
+        id: 'ug-flex-pedagogia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Pedagogia',
+        grau: 'Licenciatura',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Habilita para docência na Educação Infantil e Anos Iniciais do Ensino Fundamental, além de gestão e coordenação pedagógica escolar.',
+        profissao: 'Atua em escolas públicas e privadas, creches, coordenação pedagógica, pedagogia hospitalar e empresarial.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 5.800,00/mês'
+      },
+      {
+        id: 'ug-flex-educacao-fisica',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Educação Física',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Prepara para prescrição de exercícios físicos, treinamento esportivo, musculação, avaliação física e promoção da saúde.',
+        profissao: 'Atua em academias, estúdios de treinamento, clubes esportivos, condomínios, hospitais e como Personal Trainer.',
+        salario: 'Piso / Média salarial: R$ 2.800,00 a R$ 6.500,00/mês'
+      },
+      {
+        id: 'ug-flex-gestao-ambiental',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gestão Ambiental',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Foca em licenciamento ambiental, gestão de resíduos, sustentabilidade corporativa (ESG) e conservação de recursos naturais.',
+        profissao: 'Trabalha em consultorias ambientais, indústrias, mineradoras, órgãos ambientais e projetos de sustentabilidade na Amazônia.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 6.600,00/mês'
+      },
+      {
+        id: 'ug-flex-gastronomia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Gastronomia',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Desenvolve técnicas culinárias nacionais e internacionais, panificação, confeitaria, segurança alimentar e gestão de cozinhas.',
+        profissao: 'Atua como chef de cozinha, consultor gastronômico, gestor(a) de restaurantes, hotéis, bufês ou empreendedor(a) culinário.',
+        salario: 'Piso / Média salarial: R$ 2.600,00 a R$ 6.200,00/mês'
+      },
+      {
+        id: 'ug-flex-psicopedagogia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Psicopedagogia',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Estuda os processos de aprendizagem humana, diagnóstico e intervenção em dificuldades escolares e transtornos do neurodesenvolvimento.',
+        profissao: 'Atua em clínicas multidisciplinares, escolas, hospitais e consultório próprio atendendo crianças, jovens e adultos.',
+        salario: 'Piso / Média salarial: R$ 3.000,00 a R$ 6.000,00/mês'
+      },
+      {
+        id: 'ug-flex-radiologia',
+        instituicao: 'UNIGRANDE',
+        modalidade: 'Flex',
+        bolsaInfo: 'Bolsa opcional',
+        nome: 'Radiologia',
+        grau: 'Tecnólogo',
+        duracao: '5 semestres',
+        de: 'R$ 209,00',
+        por: 'R$ 146,30',
+        turnos: ['Flex (Aulas Online + Práticas Presenciais)'],
+        sobre: 'Capacita para operação de equipamentos de diagnóstico por imagem como Raio-X, Tomografia Computadorizada, Ressonância Magnética e Mamografia.',
+        profissao: 'Trabalha em hospitais, clínicas de diagnóstico por imagem, prontos-socorros e centros odontológicos.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 5.800,00/mês (com adicional de insalubridade)'
+      },
+
+      // --- UNIP (Semipresencial — bolsa obrigatória Bolsaki) ---
+      {
+        id: 'unip-semi-administracao',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Administração',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 299,00',
+        por: 'R$ 134,00',
+        turnos: ['Manhã (09:10)', 'Tarde (14:00)', 'Noite (18:30)'],
+        sobre: 'Graduação tradicional da UNIP com encontros presenciais semanais no polo Belém e suporte digital completo em gestão, finanças e liderança.',
+        profissao: 'Atua como administrador(a), analista financeiro/comercial, gerente de operações ou empreendedor(a) com diploma reconhecido nacionalmente.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 7.500,00/mês'
+      },
+      {
+        id: 'unip-semi-ciencias-contabeis',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Ciências Contábeis',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 299,00',
+        por: 'R$ 134,55',
+        turnos: ['Tarde (14:00)', 'Noite (18:30)'],
+        sobre: 'Formação contábil sólida com tutoria presencial na UNIP Belém, preparando para o exame do CRC, auditoria, tributos e gestão empresarial.',
+        profissao: 'Atua como contador(a), auditor(a), analista fiscal, perito contábil e consultor(a) financeiro em empresas e escritórios.',
+        salario: 'Piso / Média salarial: R$ 3.400,00 a R$ 7.800,00/mês'
+      },
+      {
+        id: 'unip-semi-educacao-fisica',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Educação Física',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 299,00',
+        por: 'R$ 134,55',
+        turnos: ['Manhã (08:00)', 'Tarde (15:10)', 'Noite (20:50)'],
+        sobre: 'Combina fundamentação teórica online com vivências práticas presenciais em anatomia, fisiologia do exercício, treinamento e esportes.',
+        profissao: 'Atua em academias, centros de treinamento funcional, clubes, clínicas de reabilitação e como Personal Trainer.',
+        salario: 'Piso / Média salarial: R$ 2.800,00 a R$ 6.500,00/mês'
+      },
+      {
+        id: 'unip-semi-engenharia-civil',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Engenharia Civil',
+        grau: 'Bacharelado',
+        duracao: '10 semestres',
+        de: 'R$ 399,00',
+        por: 'R$ 139,65',
+        turnos: ['Noite (20:50)'],
+        sobre: 'Capacita engenheiros para projetar, gerenciar e executar obras residenciais, comerciais, infraestrutura urbana, saneamento e transportes.',
+        profissao: 'Trabalha em construtoras, incorporadoras, escritórios de projetos estruturais, órgãos públicos de obras e perícias de engenharia.',
+        salario: 'Piso / Média salarial: R$ 6.200,00 a R$ 11.500,00/mês'
+      },
+      {
+        id: 'unip-semi-pedagogia',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Pedagogia',
+        grau: 'Licenciatura',
+        duracao: '8 semestres',
+        de: 'R$ 299,00',
+        por: 'R$ 134,55',
+        turnos: ['Manhã (08:00)', 'Tarde (14:00)', 'Noite (18:50)'],
+        sobre: 'Prepara educadores e gestores escolares com encontros presenciais em Belém para atuar na educação infantil, ensino fundamental e coordenação.',
+        profissao: 'Trabalha em escolas da rede pública e privada, creches, supervisão escolar e projetos educacionais.',
+        salario: 'Piso / Média salarial: R$ 3.200,00 a R$ 5.800,00/mês'
+      },
+      {
+        id: 'unip-semi-servico-social',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Serviço Social',
+        grau: 'Bacharelado',
+        duracao: '8 semestres',
+        de: 'R$ 299,00',
+        por: 'R$ 134,55',
+        turnos: ['Tarde (15:10)', 'Noite (20:50)'],
+        sobre: 'Forma assistentes sociais com sólida base ética e prática para atuar na formulação e execução de políticas sociais e defesa de direitos.',
+        profissao: 'Atua em hospitais, CRAS, CREAS, poder judiciário, empresas e organizações sociais.',
+        salario: 'Piso / Média salarial: R$ 3.100,00 a R$ 6.200,00/mês'
+      },
+      {
+        id: 'unip-semi-ads',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Tec. em Análise e Desenv. de Sistemas',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 279,00',
+        por: 'R$ 139,55',
+        turnos: ['Noite (20:50)'],
+        sobre: 'Curso rápido e prático focado em programação, engenharia de software, banco de dados e desenvolvimento web/mobile com encontros noturnos.',
+        profissao: 'Atua como desenvolvedor(a) full-stack, analista de sistemas, programador(a) e especialista em tecnologia.',
+        salario: 'Piso / Média salarial: R$ 3.800,00 a R$ 8.500,00/mês'
+      },
+      {
+        id: 'unip-semi-rh',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Tec. em Gestão de Recursos Humanos',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 279,00',
+        por: 'R$ 125,55',
+        turnos: ['Noite (20:50)'],
+        sobre: 'Formação em 2 anos focada em gestão de talentos, departamento pessoal, legislação trabalhista, liderança e desenvolvimento organizacional.',
+        profissao: 'Trabalha como analista de RH, especialista em recrutamento, departamento pessoal e consultoria de pessoas.',
+        salario: 'Piso / Média salarial: R$ 2.700,00 a R$ 5.800,00/mês'
+      },
+      {
+        id: 'unip-semi-logistica',
+        instituicao: 'UNIP',
+        modalidade: 'Semipresencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Tec. em Logística',
+        grau: 'Tecnólogo',
+        duracao: '4 semestres',
+        de: 'R$ 279,00',
+        por: 'R$ 125,55',
+        turnos: ['Noite (20:50)'],
+        sobre: 'Prepara profissionais em 4 semestres para gerenciar compras, estoques, armazenagem, frotas e distribuição de mercadorias.',
+        profissao: 'Atua em centros de distribuição, transportadoras, indústrias, varejo e operações portuárias em Belém e região.',
+        salario: 'Piso / Média salarial: R$ 2.900,00 a R$ 6.200,00/mês'
+      },
+
+      // --- FAPAN (Presencial — bolsa obrigatória Bolsaki) ---
+      {
+        id: 'fapan-pres-enfermagem',
+        instituicao: 'FAPAN',
+        modalidade: 'Presencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Enfermagem',
+        grau: 'Bacharelado',
+        duracao: '10 semestres (60 meses)',
+        de: 'R$ 899,00',
+        por: 'R$ 494,45',
+        turnos: ['Noite (19:00)'],
+        sobre: 'Graduação 100% presencial na FAPAN Belém com laboratórios de saúde completos e estágios supervisionados em atenção básica, urgência e hospitalar.',
+        profissao: 'Atua como enfermeiro(a) assistencial, gestor(a) hospitalar, enfermeiro(a) obstetra, intensivista (UTI) e na saúde pública.',
+        salario: 'Piso / Média salarial: R$ 4.750,00 a R$ 7.500,00/mês (Piso Nacional da Enfermagem)'
+      },
+      {
+        id: 'fapan-pres-direito',
+        instituicao: 'FAPAN',
+        modalidade: 'Presencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Direito',
+        grau: 'Bacharelado',
+        duracao: '10 semestres (60 meses)',
+        de: 'R$ 799,00',
+        por: 'R$ 599,25',
+        turnos: ['Noite (19:00)'],
+        sobre: 'Formação jurídica presencial completa com núcleo de prática jurídica, preparando para o Exame da OAB, advocacia e carreiras públicas.',
+        profissao: 'Atua como advogado(a), assessor(a) jurídico, delegado(a), promotor(a), juiz(a), defensor(a) público ou procurador(a) via concursos.',
+        salario: 'Piso / Média salarial: R$ 4.000,00 a R$ 15.000,00+/mês'
+      },
+      {
+        id: 'fapan-pres-fisioterapia',
+        instituicao: 'FAPAN',
+        modalidade: 'Presencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Fisioterapia',
+        grau: 'Bacharelado',
+        duracao: '10 semestres (60 meses)',
+        de: 'R$ 699,00',
+        por: 'R$ 629,10',
+        turnos: ['Noite (19:00)'],
+        sobre: 'Curso presencial com clínica-escola e laboratórios de anatomia e cinesioterapia para reabilitação física, respiratória, neurofuncional e esportiva.',
+        profissao: 'Trabalha em hospitais, UTIs, clínicas de reabilitação, clubes esportivos e consultório próprio.',
+        salario: 'Piso / Média salarial: R$ 3.300,00 a R$ 6.900,00/mês'
+      },
+      {
+        id: 'fapan-pres-ciencia-computacao',
+        instituicao: 'FAPAN',
+        modalidade: 'Presencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Ciência da Computação',
+        grau: 'Bacharelado',
+        duracao: '8 semestres (48 meses)',
+        de: 'R$ 499,00',
+        por: 'R$ 169,66',
+        turnos: ['Noite (19:00)'],
+        sobre: 'Bacharelado presencial noturno em Belém com laboratórios de informática modernos para desenvolvimento de software, IA, redes e dados.',
+        profissao: 'Atua como engenheiro(a) de software, desenvolvedor(a), cientista de dados, arquiteto(a) de sistemas e especialista em segurança.',
+        salario: 'Piso / Média salarial: R$ 4.200,00 a R$ 10.500,00/mês'
+      },
+      {
+        id: 'fapan-pres-estetica-cosmetica',
+        instituicao: 'FAPAN',
+        modalidade: 'Presencial',
+        bolsaInfo: 'Bolsa obrigatória Bolsaki',
+        nome: 'Estética e Cosmética',
+        grau: 'Graduação Tecnológica',
+        duracao: '5 semestres (36 meses)',
+        de: 'R$ 499,00',
+        por: 'R$ 169,66',
+        turnos: ['Noite (19:00)'],
+        sobre: 'Graduação presencial prática em Belém voltada a protocolos estéticos faciais, corporais, capilares, eletroterapia e bem-estar.',
+        profissao: 'Atua em clínicas de estética, spas, centros de beleza, consultoria cosmética ou com clínica própria.',
+        salario: 'Piso / Média salarial: R$ 2.600,00 a R$ 6.000,00/mês'
+      }
+    ];
+
+    // =========================================================================
+    // 2. WIZARD STATE MANAGEMENT
+    // =========================================================================
+    const TOTAL_STEPS = 12;
+    let currentStep = 1;
+    let selectedFilter = 'TODOS';
+    let searchQuery = '';
+
+    const formData = {
+      cursoId: '',
+      turno: '',
+      nome: '',
+      cpf: '',
+      nascimento: '',
+      cep: '',
+      enderecoInfo: '',
+      numero: '',
+      semNumero: false,
+      telefone: '',
+      email: '',
+      escola: '',
+      raca: ''
+    };
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS (MODALITY BADGES, MASKS, VALIDATION)
+    // =========================================================================
+    function getModalityBadgeHTML(mod) {
+      const map = {
+        'EAD': { bg: 'bg-[#2d7dff]/15 text-[#2d7dff] border-[#2d7dff]/30', label: 'EAD' },
+        'Flex': { bg: 'bg-[#8a5cf6]/15 text-[#8a5cf6] border-[#8a5cf6]/30', label: 'Flex' },
+        'Semipresencial': { bg: 'bg-[#f4a53a]/20 text-[#b4690e] border-[#f4a53a]/40', label: 'Semipresencial' },
+        'Presencial': { bg: 'bg-[#e5484d]/15 text-[#e5484d] border-[#e5484d]/30', label: 'Presencial' }
+      };
+      const item = map[mod] || map['EAD'];
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${item.bg}">${item.label}</span>`;
+    }
+
+    function getSelectedCourse() {
+      return COURSES.find(c => c.id === formData.cursoId) || null;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('error-box');
+      const text = document.getElementById('error-text');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('step-enter');
+    }
+
+    function hideError() {
+      const box = document.getElementById('error-box');
+      box.classList.add('hidden');
+    }
+
+    // CPF Validation
+    function isValidCPF(cpf) {
+      cpf = cpf.replace(/[^\d]+/g, '');
+      if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+      let sum = 0, rest;
+      for (let i = 1; i <= 9; i++) sum += parseInt(cpf.substring(i - 1, i)) * (11 - i);
+      rest = (sum * 10) % 11;
+      if (rest === 10 || rest === 11) rest = 0;
+      if (rest !== parseInt(cpf.substring(9, 10))) return false;
+      sum = 0;
+      for (let i = 1; i <= 10; i++) sum += parseInt(cpf.substring(i - 1, i)) * (12 - i);
+      rest = (sum * 10) % 11;
+      if (rest === 10 || rest === 11) rest = 0;
+      if (rest !== parseInt(cpf.substring(10, 11))) return false;
+      return true;
+    }
+
+    // Masks
+    function maskCPF(v) {
+      return v.replace(/\D/g, '')
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d{1,2})/, '$1-$2')
+        .replace(/(-\d{2})\d+?$/, '$1');
+    }
+
+    function maskDate(v) {
+      return v.replace(/\D/g, '')
+        .replace(/(\d{2})(\d)/, '$1/$2')
+        .replace(/(\d{2})(\d)/, '$1/$2')
+        .replace(/(\d{4})\d+?$/, '$1');
+    }
+
+    function maskCEP(v) {
+      return v.replace(/\D/g, '')
+        .replace(/(\d{5})(\d)/, '$1-$2')
+        .replace(/(-\d{3})\d+?$/, '$1');
+    }
+
+    function maskPhone(v) {
+      v = v.replace(/\D/g, '');
+      if (v.length <= 10) {
+        return v.replace(/(\d{2})(\d)/, '($1) $2')
+          .replace(/(\d{4})(\d)/, '$1-$2')
+          .replace(/(-\d{4})\d+?$/, '$1');
+      } else {
+        return v.replace(/(\d{2})(\d)/, '($1) $2')
+          .replace(/(\d{5})(\d)/, '$1-$2')
+          .replace(/(-\d{4})\d+?$/, '$1');
+      }
+    }
+
+    // ViaCEP Auto Lookup
+    async function lookupCEP(cepRaw) {
+      const clean = cepRaw.replace(/\D/g, '');
+      const statusEl = document.getElementById('cep-status');
+      if (clean.length !== 8) {
+        formData.enderecoInfo = '';
+        if (statusEl) statusEl.innerHTML = '';
+        return;
+      }
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="text-xs text-cinza flex items-center gap-1.5 mt-2"><i class="ph ph-spinner animate-spin"></i> Buscando endereço...</span>`;
+      }
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${clean}/json/`);
+        const data = await res.json();
+        if (data.erro) {
+          formData.enderecoInfo = 'CEP não encontrado na base automática (pode prosseguir normalmente)';
+          if (statusEl) {
+            statusEl.innerHTML = `<div class="mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">CEP não localizado automaticamente, mas você pode continuar normalmente.</div>`;
+          }
+        } else {
+          const formatted = `${data.logradouro ? data.logradouro + ', ' : ''}${data.bairro ? data.bairro + ' - ' : ''}${data.localidade}/${data.uf}`;
+          formData.enderecoInfo = formatted;
+          if (statusEl) {
+            statusEl.innerHTML = `
+              <div class="mt-2.5 p-3.5 rounded-xl bg-folha/10 border border-folha/30 text-xs text-rio flex items-start gap-2">
+                <i class="ph-fill ph-map-pin text-folha text-base mt-0.5"></i>
+                <div>
+                  <span class="font-bold block">Endereço localizado:</span>
+                  <span>${formatted}</span>
+                </div>
+              </div>
+            `;
+          }
+        }
+      } catch (e) {
+        formData.enderecoInfo = '';
+        if (statusEl) statusEl.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING EACH STEP OF THE WIZARD
+    // =========================================================================
+    function renderStep() {
+      hideError();
+
+      // Update Progress UI
+      const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
+      document.getElementById('step-indicator').textContent = `Etapa ${currentStep} de ${TOTAL_STEPS}`;
+      document.getElementById('step-percent').textContent = `${pct}% concluído`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      // Update Nav Buttons
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+      const wizardNav = document.getElementById('wizard-nav');
+
+      btnPrev.disabled = currentStep === 1;
+
+      if (currentStep === TOTAL_STEPS) {
+        wizardNav.classList.add('hidden');
+      } else {
+        wizardNav.classList.remove('hidden');
+        btnNextLabel.textContent = currentStep === 11 ? 'Revisar Formulário' : 'Continuar';
+      }
+
+      const container = document.getElementById('wizard-content');
+      container.classList.remove('step-enter');
+      void container.offsetWidth; // trigger reflow
+      container.classList.add('step-enter');
+
+      switch (currentStep) {
+        case 1:
+          renderStep1Course(container);
+          break;
+        case 2:
+          renderStep2Turno(container);
+          break;
+        case 3:
+          renderStep3Nome(container);
+          break;
+        case 4:
+          renderStep4CPF(container);
+          break;
+        case 5:
+          renderStep5Nascimento(container);
+          break;
+        case 6:
+          renderStep6CEP(container);
+          break;
+        case 7:
+          renderStep7Numero(container);
+          break;
+        case 8:
+          renderStep8Telefone(container);
+          break;
+        case 9:
+          renderStep9Email(container);
+          break;
+        case 10:
+          renderStep10Escola(container);
+          break;
+        case 11:
+          renderStep11Raca(container);
+          break;
+        case 12:
+          renderStep12Summary(container);
+          break;
+      }
+    }
+
+    // --- STEP 1: COURSE SELECTION + RICH INFO CARD ---
+    function renderStep1Course(container) {
+      const filters = ['TODOS', 'EAD', 'Flex', 'Semipresencial', 'Presencial'];
+      const selectedCourse = getSelectedCourse();
+
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 1 · Escolha sua Graduação</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual curso você deseja estudar?</h2>
+          <p class="text-sm text-cinza mt-1">Filtre pela modalidade ou digite o nome do curso para ver valores, detalhes da profissão e piso salarial.</p>
+
+          <!-- Search & Modality Filter -->
+          <div class="mt-4 space-y-3">
+            <div class="relative">
+              <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cinza text-lg"></i>
+              <input 
+                type="text" 
+                id="course-search-input"
+                value="${searchQuery}"
+                oninput="handleCourseSearch(this.value)"
+                placeholder="Buscar curso (ex: Enfermagem, Administração, Direito, Sistemas...)" 
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-linha bg-creme/50 text-sm wizard-input"
+              />
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="modality-filter-pills">
+              ${filters.map(f => {
+                const active = selectedFilter === f;
+                return `
+                  <button type="button" onclick="setModalityFilter('${f}')"
+                    class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                      active 
+                        ? 'bg-rio text-white border-rio shadow-sm' 
+                        : 'bg-creme/70 text-tinta border-linha hover:border-folha'
+                    }">
+                    ${f === 'TODOS' ? 'Todos (54)' : f}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Course List -->
+          <div id="courses-list-container" class="mt-4 max-h-64 overflow-y-auto custom-scroll pr-1 space-y-2">
+            ${buildCourseListHTML()}
+          </div>
+
+          <!-- Rich Info Card when a course is selected -->
+          <div id="selected-course-details" class="mt-5">
+            ${selectedCourse ? buildRichCourseCard(selectedCourse) : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildCourseListHTML() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = COURSES.filter(c => {
+        const matchMod = selectedFilter === 'TODOS' || c.modalidade === selectedFilter;
+        const matchText = !q || 
+          c.nome.toLowerCase().includes(q) || 
+          c.instituicao.toLowerCase().includes(q) ||
+          c.grau.toLowerCase().includes(q);
+        return matchMod && matchText;
+      });
+
+      if (filtered.length === 0) {
+        return `<div class="p-6 text-center text-sm text-cinza bg-creme/50 rounded-2xl border border-linha">Nenhum curso encontrado com esse filtro. Tente limpar a busca.</div>`;
+      }
+
+      return filtered.map(c => {
+        const isSelected = formData.cursoId === c.id;
+        return `
+          <button type="button" onclick="selectCourse('${c.id}')"
+            class="w-full text-left p-3.5 rounded-2xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+              isSelected 
+                ? 'bg-rio text-white border-rio shadow-md ring-2 ring-manga' 
+                : 'bg-white hover:bg-creme/60 text-tinta border-linha'
+            }">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isSelected ? 'bg-white/15 text-manga' : 'bg-rio/10 text-rio'}">${c.instituicao}</span>
+                ${isSelected ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">${c.modalidade}</span>` : getModalityBadgeHTML(c.modalidade)}
+                <span class="text-[11px] ${isSelected ? 'text-creme/80' : 'text-cinza'}">${c.grau} · ${c.duracao}</span>
+              </div>
+              <div class="font-bricolage font-bold text-base sm:text-lg leading-snug">${c.nome}</div>
+            </div>
+
+            <div class="sm:text-right flex sm:flex-col items-baseline sm:items-end justify-between border-t sm:border-t-0 pt-2 sm:pt-0 ${isSelected ? 'border-white/15' : 'border-linha'}">
+              <span class="text-[11px] line-through ${isSelected ? 'text-creme/70' : 'text-cinza'}">De ${c.de}</span>
+              <div class="font-bricolage font-extrabold text-base sm:text-lg ${isSelected ? 'text-manga' : 'text-folha'}">
+                Por ${c.por}<span class="text-xs font-normal">/mês</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function buildRichCourseCard(c) {
+      return `
+        <div class="bg-creme border-2 border-folha rounded-2xl p-4 sm:p-5 shadow-sm step-enter">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-linha">
+            <div>
+              <span class="text-xs font-bold text-folha uppercase tracking-wider">Curso Selecionado · ${c.instituicao} (${c.modalidade})</span>
+              <h3 class="text-xl font-bold text-rio mt-0.5">${c.nome} — ${c.grau}</h3>
+              <p class="text-xs text-cinza">Duração: <strong>${c.duracao}</strong> · ${c.bolsaInfo}</p>
+            </div>
+            <div class="bg-rio text-white px-4 py-2.5 rounded-xl text-right">
+              <span class="text-[11px] line-through text-creme/75 block">De ${c.de}</span>
+              <span class="font-bricolage font-extrabold text-xl text-manga leading-none">Por ${c.por}<span class="text-xs font-normal text-white">/mês</span></span>
+            </div>
+          </div>
+
+          <!-- Guarantees Strip inside Course Card -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3 text-[11px] font-semibold text-rio">
+            <div class="bg-white rounded-lg p-2 border border-linha">🔒 Mensalidade FIXA</div>
+            <div class="bg-white rounded-lg p-2 border border-linha">💳 1ª só em 10/02/2027</div>
+            <div class="bg-white rounded-lg p-2 border border-linha">📅 Aulas: 02/02/2027</div>
+            <div class="bg-white rounded-lg p-2 border border-linha">✅ Sem Vestibular</div>
+          </div>
+
+          <!-- Course & Profession Details -->
+          <div class="space-y-3 text-sm mt-3">
+            <div class="bg-white p-3.5 rounded-xl border border-linha">
+              <h4 class="font-bricolage font-bold text-rio flex items-center gap-1.5 text-sm">
+                <i class="ph-fill ph-book-open-text text-folha"></i> Sobre o curso
+              </h4>
+              <p class="text-xs sm:text-sm text-tinta/90 mt-1 leading-relaxed">${c.sobre}</p>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-linha">
+              <h4 class="font-bricolage font-bold text-rio flex items-center gap-1.5 text-sm">
+                <i class="ph-fill ph-briefcase text-folha"></i> Resumo da profissão
+              </h4>
+              <p class="text-xs sm:text-sm text-tinta/90 mt-1 leading-relaxed">${c.profissao}</p>
+            </div>
+
+            <div class="bg-folha/10 p-3.5 rounded-xl border border-folha/30 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-folha text-white flex items-center justify-center flex-shrink-0 text-lg">
+                <i class="ph-bold ph-currency-circle-dollar"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-folha block">Mercado de Trabalho</span>
+                <p class="text-xs sm:text-sm font-bold text-rio">${c.salario}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleCourseSearch(val) {
+      searchQuery = val;
+      document.getElementById('courses-list-container').innerHTML = buildCourseListHTML();
+    }
+
+    function setModalityFilter(mod) {
+      selectedFilter = mod;
+      renderStep1Course(document.getElementById('wizard-content'));
+    }
+
+    function selectCourse(id) {
+      hideError();
+      const prevId = formData.cursoId;
+      formData.cursoId = id;
+      const course = getSelectedCourse();
+      // Reset or auto-assign turno if course changed
+      if (prevId !== id && course) {
+        formData.turno = course.turnos.length === 1 ? course.turnos[0] : '';
+      }
+      document.getElementById('courses-list-container').innerHTML = buildCourseListHTML();
+      const detailsEl = document.getElementById('selected-course-details');
+      detailsEl.innerHTML = buildRichCourseCard(course);
+      detailsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // --- STEP 2: TURNO ---
+    function renderStep2Turno(container) {
+      const course = getSelectedCourse();
+      if (!course) {
+        currentStep = 1;
+        renderStep();
+        return;
+      }
+
+      if (course.turnos.length === 1 && !formData.turno) {
+        formData.turno = course.turnos[0];
+      }
+
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 2 · Horário de Estudo</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual turno você prefere?</h2>
+          <p class="text-sm text-cinza mt-1">Turnos disponíveis para <strong>${course.nome}</strong> (${course.instituicao} · ${course.modalidade}):</p>
+
+          <div class="mt-5 grid grid-cols-1 gap-3">
+            ${course.turnos.map(t => {
+              const active = formData.turno === t;
+              return `
+                <button type="button" onclick="selectTurno('${t.replace(/'/g, "\\'")}')"
+                  class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${
+                    active 
+                      ? 'border-rio bg-rio text-white shadow-md' 
+                      : 'border-linha bg-creme/40 hover:border-folha text-tinta'
+                  }">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${active ? 'bg-manga text-rio' : 'bg-white text-folha border border-linha'}">
+                      <i class="ph-bold ph-clock"></i>
+                    </div>
+                    <div>
+                      <span class="font-bricolage font-bold text-lg block">${t}</span>
+                      <span class="text-xs ${active ? 'text-creme/80' : 'text-cinza'}">Início das aulas em 02/02/2027</span>
+                    </div>
+                  </div>
+                  <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${active ? 'border-manga bg-manga text-rio' : 'border-cinza/40'}">
+                    ${active ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTurno(t) {
+      formData.turno = t;
+      hideError();
+      renderStep2Turno(document.getElementById('wizard-content'));
+    }
+
+    // --- STEP 3: NOME COMPLETO ---
+    function renderStep3Nome(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 3 · Identificação</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual é o seu nome completo?</h2>
+          <p class="text-sm text-cinza mt-1">Digite exatamente como consta no seu documento oficial (RG/CPF) para emissão da bolsa e matrícula.</p>
+
+          <div class="mt-6">
+            <label for="input-nome" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">Nome Completo</label>
+            <input 
+              type="text" 
+              id="input-nome" 
+              value="${formData.nome}"
+              oninput="formData.nome = this.value; hideError();"
+              placeholder="Ex: Maria Clara da Silva Souza"
+              autocomplete="name"
+              class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-lg font-medium text-tinta wizard-input"
+            />
+          </div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById('input-nome')?.focus(), 50);
+    }
+
+    // --- STEP 4: CPF ---
+    function renderStep4CPF(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 4 · Documento</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Informe o seu CPF</h2>
+          <p class="text-sm text-cinza mt-1">Necessário para vincular sua bolsa de estudos e garantir a isenção de vestibular.</p>
+
+          <div class="mt-6">
+            <label for="input-cpf" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">Número do CPF</label>
+            <input 
+              type="tel" 
+              inputmode="numeric"
+              id="input-cpf" 
+              value="${formData.cpf}"
+              oninput="this.value = maskCPF(this.value); formData.cpf = this.value; hideError();"
+              placeholder="000.000.000-00"
+              maxlength="14"
+              class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-xl font-mono font-semibold text-tinta wizard-input"
+            />
+          </div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById('input-cpf')?.focus(), 50);
+    }
+
+    // --- STEP 5: DATA DE NASCIMENTO ---
+    function renderStep5Nascimento(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 5 · Dados Pessoais</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual a sua data de nascimento?</h2>
+          <p class="text-sm text-cinza mt-1">Digite no formato dia, mês e ano (DD/MM/AAAA).</p>
+
+          <div class="mt-6">
+            <label for="input-nascimento" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">Data de Nascimento</label>
+            <input 
+              type="tel" 
+              inputmode="numeric"
+              id="input-nascimento" 
+              value="${formData.nascimento}"
+              oninput="this.value = maskDate(this.value); formData.nascimento = this.value; hideError();"
+              placeholder="DD/MM/AAAA"
+              maxlength="10"
+              class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-xl font-mono font-semibold text-tinta wizard-input"
+            />
+          </div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById('input-nascimento')?.focus(), 50);
+    }
+
+    // --- STEP 6: CEP ---
+    function renderStep6CEP(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 6 · Endereço</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual é o CEP da sua residência?</h2>
+          <p class="text-sm text-cinza mt-1">Buscamos sua rua e bairro automaticamente ao digitar os 8 números.</p>
+
+          <div class="mt-6">
+            <label for="input-cep" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">CEP</label>
+            <input 
+              type="tel" 
+              inputmode="numeric"
+              id="input-cep" 
+              value="${formData.cep}"
+              oninput="this.value = maskCEP(this.value); formData.cep = this.value; hideError(); lookupCEP(this.value);"
+              placeholder="66000-000"
+              maxlength="9"
+              class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-xl font-mono font-semibold text-tinta wizard-input"
+            />
+            <div id="cep-status">
+              ${formData.enderecoInfo ? `
+                <div class="mt-2.5 p-3.5 rounded-xl bg-folha/10 border border-folha/30 text-xs text-rio flex items-start gap-2">
+                  <i class="ph-fill ph-map-pin text-folha text-base mt-0.5"></i>
+                  <div>
+                    <span class="font-bold block">Endereço localizado:</span>
+                    <span>${formData.enderecoInfo}</span>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById('input-cep')?.focus(), 50);
+    }
+
+    // --- STEP 7: NÚMERO DA RESIDÊNCIA ---
+    function renderStep7Numero(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 7 · Endereço</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual o número da sua residência?</h2>
+          <p class="text-sm text-cinza mt-1">${formData.enderecoInfo ? `Endereço: <strong>${formData.enderecoInfo}</strong>` : 'Informe o número da casa, prédio ou apartamento.'}</p>
+
+          <div class="mt-6 space-y-3">
+            <div>
+              <label for="input-numero" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">Número (e complemento, se houver)</label>
+              <input 
+                type="text" 
+                id="input-numero" 
+                value="${formData.semNumero ? 'S/N' : formData.numero}"
+                ${formData.semNumero ? 'disabled' : ''}
+                oninput="formData.numero = this.value; hideError();"
+                placeholder="Ex: 1240, Apt 302"
+                class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-lg font-semibold text-tinta wizard-input disabled:opacity-50"
+              />
+            </div>
+
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none p-2 rounded-xl hover:bg-creme">
+              <input type="checkbox" ${formData.semNumero ? 'checked' : ''} onchange="toggleSemNumero(this.checked)" class="w-5 h-5 rounded accent-rio cursor-pointer" />
+              <span class="text-sm font-medium text-tinta">Residência sem número (S/N)</span>
+            </label>
+          </div>
+        </div>
+      `;
+      if (!formData.semNumero) {
+        setTimeout(() => document.getElementById('input-numero')?.focus(), 50);
+      }
+    }
+
+    function toggleSemNumero(checked) {
+      formData.semNumero = checked;
+      if (checked) formData.numero = 'S/N';
+      else formData.numero = '';
+      hideError();
+      renderStep7Numero(document.getElementById('wizard-content'));
+    }
+
+    // --- STEP 8: TELEFONE (WHATSAPP) ---
+    function renderStep8Telefone(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 8 · Contato Direto</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual é o seu WhatsApp com DDD?</h2>
+          <p class="text-sm text-cinza mt-1">É por esse número que enviaremos a confirmação da bolsa, o PIX Copia e Cola das taxas e o acesso ao portal do aluno.</p>
+
+          <div class="mt-6">
+            <label for="input-telefone" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">Telefone / WhatsApp</label>
+            <input 
+              type="tel" 
+              inputmode="tel"
+              id="input-telefone" 
+              value="${formData.telefone}"
+              oninput="this.value = maskPhone(this.value); formData.telefone = this.value; hideError();"
+              placeholder="(91) 98888-7777"
+              maxlength="15"
+              class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-xl font-mono font-semibold text-tinta wizard-input"
+            />
+          </div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById('input-telefone')?.focus(), 50);
+    }
+
+    // --- STEP 9: E-MAIL ---
+    function renderStep9Email(container) {
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 9 · Acesso Acadêmico</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual é o seu melhor e-mail?</h2>
+          <p class="text-sm text-cinza mt-1">Utilizado para envio do contrato educacional, login no Ambiente Virtual e comprovante da Pós-Graduação Gratuita.</p>
+
+          <div class="mt-6">
+            <label for="input-email" class="block text-xs font-bold uppercase tracking-wider text-cinza mb-2">E-mail Pessoal</label>
+            <input 
+              type="email" 
+              id="input-email" 
+              value="${formData.email}"
+              oninput="formData.email = this.value; hideError();"
+              placeholder="seuemail@exemplo.com"
+              autocomplete="email"
+              class="w-full px-4 py-4 rounded-2xl border-2 border-linha bg-creme/30 text-lg font-medium text-tinta wizard-input"
+            />
+          </div>
+        </div>
+      `;
+      setTimeout(() => document.getElementById('input-email')?.focus(), 50);
+    }
+
+    // --- STEP 10: ESCOLA PÚBLICA OU PARTICULAR ---
+    function renderStep10Escola(container) {
+      const options = [
+        { value: 'Escola Pública', icon: 'ph-buildings', desc: 'Ensino médio cursado na rede estadual, municipal ou federal' },
+        { value: 'Escola Particular', icon: 'ph-student', desc: 'Ensino médio cursado na rede privada (com ou sem bolsa)' }
+      ];
+
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 10 · Perfil Educacional (MEC)</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Concluiu o ensino médio em escola Particular ou Pública?</h2>
+          <p class="text-sm text-cinza mt-1">Informação obrigatória para o censo acadêmico do Ministério da Educação (MEC).</p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${options.map(opt => {
+              const active = formData.escola === opt.value;
+              return `
+                <button type="button" onclick="selectEscola('${opt.value}')"
+                  class="p-5 rounded-2xl border-2 text-left transition flex flex-col justify-between gap-3 ${
+                    active 
+                      ? 'border-rio bg-rio text-white shadow-md' 
+                      : 'border-linha bg-creme/40 hover:border-folha text-tinta'
+                  }">
+                  <div class="flex items-center justify-between">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl ${active ? 'bg-manga text-rio' : 'bg-white text-folha border border-linha'}">
+                      <i class="ph-bold ${opt.icon}"></i>
+                    </div>
+                    <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${active ? 'border-manga bg-manga text-rio' : 'border-cinza/40'}">
+                      ${active ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                    </div>
+                  </div>
+                  <div>
+                    <span class="font-bricolage font-bold text-lg block">${opt.value}</span>
+                    <span class="text-xs mt-1 block ${active ? 'text-creme/80' : 'text-cinza'}">${opt.desc}</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectEscola(val) {
+      formData.escola = val;
+      hideError();
+      renderStep10Escola(document.getElementById('wizard-content'));
+      setTimeout(() => nextStep(), 240);
+    }
+
+    // --- STEP 11: COR OU RAÇA ---
+    function renderStep11Raca(container) {
+      const options = [
+        'Branca',
+        'Preta',
+        'Parda',
+        'Amarela',
+        'Indígena',
+        'Prefiro não declarar'
+      ];
+
+      container.innerHTML = `
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-2.5 py-1 rounded-lg mb-2">Passo 11 · Autodeclaração (IBGE/MEC)</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Qual é a sua Cor ou Raça?</h2>
+          <p class="text-sm text-cinza mt-1">Selecione uma das opções abaixo conforme padrão oficial do Censo da Educação Superior.</p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${options.map(opt => {
+              const active = formData.raca === opt;
+              return `
+                <button type="button" onclick="selectRaca('${opt}')"
+                  class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${
+                    active 
+                      ? 'border-rio bg-rio text-white shadow-md' 
+                      : 'border-linha bg-creme/40 hover:border-folha text-tinta'
+                  }">
+                  <span class="font-bricolage font-bold text-base sm:text-lg">${opt}</span>
+                  <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${active ? 'border-manga bg-manga text-rio' : 'border-cinza/40'}">
+                    ${active ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRaca(val) {
+      formData.raca = val;
+      hideError();
+      renderStep11Raca(document.getElementById('wizard-content'));
+      setTimeout(() => nextStep(), 240);
+    }
+
+    // --- STEP 12: FINAL SUMMARY & WHATSAPP SUBMISSION ---
+    function buildWhatsAppMessage() {
+      const course = getSelectedCourse();
+      const numFinal = formData.semNumero ? 'S/N' : formData.numero;
+      const endLine = formData.enderecoInfo ? `\n*Endereço:* ${formData.enderecoInfo}` : '';
+
+      return `🎓 *FORMULÁRIO DE MATRÍCULA · BELÉM-PA (2027.1)*
+🎁 _Ganhei minha Pós-Graduação Totalmente Gratuita!_
+
+📚 *DADOS DO CURSO*
+• *Instituição:* ${course.instituicao} (${course.modalidade})
+• *Curso:* ${course.nome} (${course.grau})
+• *Duração:* ${course.duracao}
+• *Turno:* ${formData.turno}
+• *Valor com Bolsa:* De ${course.de} por *${course.por}/mês* (Mensalidade FIXA)
+• *Condições:* Isento de Vestibular | Início: 02/02/2027 | 1ª mensalidade só em 10/02/2027
+
+👤 *DADOS DO ALUNO(A)*
+• *Nome Completo:* ${formData.nome.trim()}
+• *CPF:* ${formData.cpf}
+• *Data de Nascimento:* ${formData.nascimento}
+• *CEP:* ${formData.cep}${endLine}
+• *Nº da Residência:* ${numFinal}
+• *WhatsApp:* ${formData.telefone}
+• *E-mail:* ${formData.email.trim()}
+• *Ensino Médio:* ${formData.escola}
+• *Cor ou Raça:* ${formData.raca}
+
+📲 _Aguardo o envio das taxas de adesão de bolsa e matrícula em formato PIX COPIA E COLA._`;
+    }
+
+    function renderStep12Summary(container) {
+      const course = getSelectedCourse();
+      const waMessage = buildWhatsAppMessage();
+      const waURL = `https://wa.me/5591981000653?text=${encodeURIComponent(waMessage)}`;
+      const numFinal = formData.semNumero ? 'S/N' : formData.numero;
+
+      container.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-folha bg-folha/10 px-3 py-1 rounded-full">
+              <i class="ph-fill ph-check-circle"></i> Formulário Pronto para Envio
+            </span>
+            <button type="button" onclick="prevStep()" class="text-xs font-semibold text-cinza hover:text-rio underline">
+              Editar dados
+            </button>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-rio">Confira seus dados e finalize no WhatsApp</h2>
+          <p class="text-sm text-cinza mt-1">Revise o resumo abaixo. Ao clicar no botão verde, seus dados já vão preenchidos direto para a central de matrículas.</p>
+
+          <!-- Highlight Reminders Card -->
+          <div class="mt-4 bg-rio text-white rounded-2xl p-4 sm:p-5 border-2 border-manga space-y-2.5">
+            <div class="flex items-center gap-2 text-manga font-bricolage font-bold text-base">
+              <span>🎁</span>
+              <span>PÓS-GRADUAÇÃO TOTALMENTE GRATUITA GARANTIDA!*</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-creme/95">
+              <div>✅ <strong>Isento de Vestibular</strong> (ingresso direto)</div>
+              <div>📅 <strong>Início das aulas:</strong> 02 de Fevereiro de 2027</div>
+              <div>🔒 <strong>Mensalidade FIXA</strong> durante todo o curso</div>
+              <div>💳 <strong>1ª mensalidade</strong> só em 10/02/2027</div>
+            </div>
+            <div class="pt-2 border-t border-white/15 text-xs text-manga font-medium">
+              📲 As taxas de <strong>adesão de bolsa</strong> e <strong>taxa de matrícula</strong> serão enviadas na conversa do WhatsApp como <strong>PIX COPIA E COLA</strong>.
+            </div>
+          </div>
+
+          <!-- Summary Grid -->
+          <div class="mt-4 bg-creme/70 border border-linha rounded-2xl p-4 sm:p-5 space-y-4 text-sm">
+            <!-- Course Block -->
+            <div class="pb-3 border-b border-linha">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-folha block">Curso Escolhido</span>
+              <div class="font-bricolage font-bold text-lg text-rio mt-0.5">${course.nome} — ${course.grau}</div>
+              <div class="text-xs text-cinza mt-0.5">${course.instituicao} · ${course.modalidade} · ${course.duracao} · Turno: <strong>${formData.turno}</strong></div>
+              <div class="mt-2 inline-flex items-baseline gap-2 bg-white px-3 py-1.5 rounded-xl border border-linha">
+                <span class="text-xs line-through text-cinza">De ${course.de}</span>
+                <span class="font-bricolage font-extrabold text-base text-folha">Por ${course.por}/mês (Fixa)</span>
+              </div>
+            </div>
+
+            <!-- Student Info Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div>
+                <span class="text-[11px] text-cinza block">Nome Completo</span>
+                <strong class="text-tinta">${formData.nome}</strong>
+              </div>
+              <div>
+                <span class="text-[11px] text-cinza block">CPF</span>
+                <strong class="text-tinta font-mono">${formData.cpf}</strong>
+              </div>
+              <div>
+                <span class="text-[11px] text-cinza block">Data de Nascimento</span>
+                <strong class="text-tinta font-mono">${formData.nascimento}</strong>
+              </div>
+              <div>
+                <span class="text-[11px] text-cinza block">WhatsApp</span>
+                <strong class="text-tinta font-mono">${formData.telefone}</strong>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="text-[11px] text-cinza block">E-mail</span>
+                <strong class="text-tinta break-all">${formData.email}</strong>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="text-[11px] text-cinza block">CEP e Endereço</span>
+                <strong class="text-tinta">CEP ${formData.cep} — Nº ${numFinal}</strong>
+                ${formData.enderecoInfo ? `<span class="block text-xs text-cinza mt-0.5">${formData.enderecoInfo}</span>` : ''}
+              </div>
+              <div>
+                <span class="text-[11px] text-cinza block">Ensino Médio</span>
+                <strong class="text-tinta">${formData.escola}</strong>
+              </div>
+              <div>
+                <span class="text-[11px] text-cinza block">Cor ou Raça</span>
+                <strong class="text-tinta">${formData.raca}</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary WhatsApp Action Button -->
+          <div class="mt-6 space-y-3">
+            <a href="${waURL}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bricolage font-extrabold text-base sm:text-lg shadow-lg shadow-[#25D366]/25 transition transform active:scale-[0.99] flex items-center justify-center gap-3 text-center">
+              <i class="ph-fill ph-whatsapp-logo text-2xl sm:text-3xl"></i>
+              <span>Enviar Matrícula no WhatsApp e Receber PIX</span>
+            </a>
+
+            <button type="button" id="btn-copy-form" onclick="copyFormToClipboard()"
+              class="w-full py-3 px-4 rounded-xl bg-white hover:bg-creme border border-linha text-rio font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <i class="ph-bold ph-copy text-base"></i>
+              <span id="copy-btn-label">Copiar formulário preenchido</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyFormToClipboard() {
+      const text = buildWhatsAppMessage();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-btn-label');
+        label.textContent = '✅ Formulário copiado! Agora é só colar no WhatsApp.';
+        setTimeout(() => {
+          if (label) label.textContent = 'Copiar formulário preenchido';
+        }, 3500);
+      } catch (err) {
+        showError('Não foi possível copiar automaticamente. Utilize o botão verde do WhatsApp acima.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 5. STEP VALIDATION & NAVIGATION
+    // =========================================================================
+    function validateCurrentStep() {
+      switch (currentStep) {
+        case 1:
+          if (!formData.cursoId) {
+            showError('Por favor, selecione um curso na lista acima para continuar.');
+            return false;
+          }
+          return true;
+
+        case 2:
+          if (!formData.turno) {
+            showError('Selecione o turno desejado para prosseguir.');
+            return false;
+          }
+          return true;
+
+        case 3:
+          if (!formData.nome || formData.nome.trim().split(/\s+/).length < 2) {
+            showError('Por favor, informe seu nome completo (nome e sobrenome).');
+            return false;
+          }
+          return true;
+
+        case 4:
+          if (!isValidCPF(formData.cpf)) {
+            showError('Por favor, digite um CPF válido com 11 dígitos.');
+            return false;
+          }
+          return true;
+
+        case 5: {
+          const parts = formData.nascimento.split('/');
+          if (parts.length !== 3 || parts[2].length !== 4) {
+            showError('Informe uma data de nascimento completa no formato DD/MM/AAAA.');
+            return false;
+          }
+          const d = parseInt(parts[0], 10);
+          const m = parseInt(parts[1], 10);
+          const y = parseInt(parts[2], 10);
+          const currentYear = new Date().getFullYear();
+          if (d < 1 || d > 31 || m < 1 || m > 12 || y < 1920 || y > currentYear - 14) {
+            showError('Verifique a data de nascimento informada.');
+            return false;
+          }
+          return true;
+        }
+
+        case 6:
+          if (formData.cep.replace(/\D/g, '').length !== 8) {
+            showError('Digite um CEP válido com 8 dígitos (ex: 66000-000).');
+            return false;
+          }
+          return true;
+
+        case 7:
+          if (!formData.semNumero && !formData.numero.trim()) {
+            showError('Informe o número da residência ou marque a opção "Sem número (S/N)".');
+            return false;
+          }
+          return true;
+
+        case 8:
+          if (formData.telefone.replace(/\D/g, '').length < 10) {
+            showError('Informe um número de WhatsApp válido com DDD (ex: (91) 98888-7777).');
+            return false;
+          }
+          return true;
+
+        case 9: {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(formData.email.trim())) {
+            showError('Por favor, digite um endereço de e-mail válido.');
+            return false;
+          }
+          return true;
+        }
+
+        case 10:
+          if (!formData.escola) {
+            showError('Selecione se concluiu o ensino médio em Escola Pública ou Particular.');
+            return false;
+          }
+          return true;
+
+        case 11:
+          if (!formData.raca) {
+            showError('Selecione uma opção para Cor ou Raça.');
+            return false;
+          }
+          return true;
+
+        default:
+          return true;
+      }
+    }
+
+    function nextStep() {
+      if (!validateCurrentStep()) return;
+      if (currentStep < TOTAL_STEPS) {
+        currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Keyboard Enter shortcut
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && currentStep < TOTAL_STEPS) {
+        // Avoid triggering when user is inside search input on step 1 without selecting a course yet
+        if (document.activeElement && document.activeElement.id === 'course-search-input') {
+          return;
+        }
+        e.preventDefault();
+        nextStep();
+      }
+    });
+
+    // Initialize Wizard on Load
+    window.onload = function () {
+      renderStep();
+    };
+  </script>
+</body>
+</html>
