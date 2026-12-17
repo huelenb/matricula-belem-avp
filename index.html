@@ -110,6 +110,11 @@
       border-color: var(--folha);
       box-shadow: 0 0 0 4px rgba(31, 111, 87, 0.14);
     }
+
+    /* Esconde o cabeçalho verde após a etapa 1 */
+    body.etapa-interna header {
+      display: none;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-manga selection:text-rio">
@@ -1230,6 +1235,7 @@
     // =========================================================================
     function renderStep() {
       hideError();
+      document.body.classList.toggle('etapa-interna', currentStep > 1);
 
       // Update Progress UI
       const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
